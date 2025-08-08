@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHI Governance Framework: From Discovery to Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+        }
+        
+        .section p {
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .nhi-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .nhi-type {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .nhi-type h4 {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .nhi-type p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .lifecycle-flow {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            color: white;
+            margin: 25px 0;
+        }
+        
+        .lifecycle-flow h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .lifecycle-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .lifecycle-step {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lifecycle-step h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .lifecycle-step p {
+            font-size: 11px;
+            opacity: 0.9;
+            margin: 0;
+        }
+        
+        .implementation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .implementation-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .implementation-card h3 {
+            color: #2c3e50;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .implementation-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implementation-card li {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+            line-height: 1.4;
+        }
+        
+        .implementation-card li:before {
+            content: "▶";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+        }
+        
+        .risk-matrix {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .risk-matrix h3 {
+            color: #c53030;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .risk-factors {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .risk-factor {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .risk-factor .icon {
+            width: 8px;
+            height: 8px;
+            background: #e74c3c;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .best-practices {
+            background: #f0f8ff;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .best-practices h3 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .practice-item {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #bde4ff;
+            font-size: 13px;
+        }
+        
+        .governance-models {
+            margin: 25px 0;
+        }
+        
+        .models-comparison {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .model-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+        }
+        
+        .model-card h4 {
+            color: #495057;
+            font-size: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .model-card .pros {
+            color: #28a745;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .model-card .cons {
+            color: #dc3545;
+            font-size: 12px;
+        }
+        
+        @media print {
+            body { padding: 10px; }
+            .two-column { page-break-inside: avoid; }
+        }
+        
+        @media (max-width: 768px) {
+            .two-column,
+            .lifecycle-steps,
+            .implementation-grid,
+            .models-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .nhi-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>NHI Governance Framework: From Discovery to Management</h1>
+        <p>A comprehensive approach to governing non-human identities throughout their lifecycle</p>
+    </div>
+
+    <div class="two-column">
+        <div class="section">
+            <h2>The NHI Challenge</h2>
+            <p>Non-human identities (NHI) represent one of the fastest-growing and least-understood attack surfaces in modern enterprises. These programmatic identities often operate with elevated privileges and minimal human oversight, making them prime targets for lateral movement within networks.</p>
+            
+            <p>The challenge extends beyond traditional service accounts to encompass APIs, IoT devices, automation workflows, and cloud-native workloads—each presenting unique governance requirements and risk profiles.</p>
+            
+            <div class="nhi-types">
+                <div class="nhi-type">
+                    <h4>Service Accounts</h4>
+                    <p>System-to-system interactions with often-excessive privileges</p>
+                </div>
+                <div class="nhi-type">
+                    <h4>Application Identities</h4>
+                    <p>Software credentials spanning multiple environments</p>
+                </div>
+                <div class="nhi-type">
+                    <h4>APIs</h4>
+                    <p>Programmatic interfaces with varying access levels</p>
+                </div>
+                <div class="nhi-type">
+                    <h4>IoT Devices</h4>
+                    <p>Connected devices requiring network access</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Discovery Foundation</h2>
+            <p>Effective NHI governance begins with comprehensive discovery across all environments. Most organizations underestimate their NHI population by 300-400%, creating massive blind spots in their security posture.</p>
+            
+            <h3>Discovery Requirements:</h3>
+            <p><strong>Automated Scanning:</strong> Deploy tools that continuously scan cloud environments, container registries, CI/CD pipelines, and infrastructure-as-code templates to identify newly created NHI.</p>
+            
+            <p><strong>Relationship Mapping:</strong> Document not just individual identities but their connections to resources, other identities, and business processes to understand potential impact.</p>
+            
+            <p><strong>Privilege Assessment:</strong> Catalog actual permissions versus required permissions to identify over-privileged accounts that represent elevated risk.</p>
+            
+            <h3>Technical Implementation:</h3>
+            <p>Integrate discovery tools with cloud APIs (AWS IAM, Azure AD, GCP IAM), container orchestration platforms (Kubernetes, Docker), and CI/CD systems (Jenkins, GitLab, Azure DevOps) for comprehensive coverage.</p>
+        </div>
+    </div>
+
+    <div class="lifecycle-flow">
+        <h2>NHI Governance Lifecycle</h2>
+        <div class="lifecycle-steps">
+            <div class="lifecycle-step">
+                <h4>CREATE</h4>
+                <p>Automated provisioning with approval workflows and least-privilege defaults</p>
+            </div>
+            <div class="lifecycle-step">
+                <h4>MONITOR</h4>
+                <p>Continuous usage tracking with behavioral analysis and anomaly detection</p>
+            </div>
+            <div class="lifecycle-step">
+                <h4>ROTATE</h4>
+                <p>Automated credential rotation based on risk assessment and usage patterns</p>
+            </div>
+            <div class="lifecycle-step">
+                <h4>RETIRE</h4>
+                <p>Automated deprovisioning of inactive identities with dependency validation</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="risk-matrix">
+        <h3>NHI Risk Assessment Framework</h3>
+        <p style="text-align: center; margin-bottom: 20px; font-size: 14px; color: #666;">
+            <strong>Methodology:</strong> Score each factor (1-5), apply weights, calculate total risk score (1.0-5.0)
+        </p>
+        
+        <div style="display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 20px; align-items: start;">
+            <div>
+                <h4 style="color: #c53030; margin-bottom: 15px; font-size: 16px;">Risk Factors & Scoring</h4>
+                <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #fed7d7; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 5px;">Access Scope (Weight: 25%)</div>
+                    <div style="font-size: 11px; color: #666;">1=Single system • 3=Multiple systems • 5=Enterprise-wide</div>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #fed7d7; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 5px;">Privilege Level (Weight: 25%)</div>
+                    <div style="font-size: 11px; color: #666;">1=Read-only • 3=Standard user • 5=Admin/Root</div>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #fed7d7; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 5px;">Business Criticality (Weight: 20%)</div>
+                    <div style="font-size: 11px; color: #666;">1=Dev/Test • 3=Business apps • 5=Financial/PII</div>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #fed7d7; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 5px;">Credential Age (Weight: 15%)</div>
+                    <div style="font-size: 11px; color: #666;">1=<30 days • 3=90-365 days • 5=Never rotated</div>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #fed7d7; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 5px;">Usage Frequency (Weight: 10%)</div>
+                    <div style="font-size: 11px; color: #666;">1=Daily active • 3=Weekly • 5=Dormant >90 days</div>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #fed7d7;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 5px;">Environment Type (Weight: 5%)</div>
+                    <div style="font-size: 11px; color: #666;">1=Sandbox • 3=Staging • 5=Production</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <h4 style="color: #2c3e50; margin-bottom: 15px; font-size: 16px;">Risk Levels</h4>
+                <div style="background: #dc3545; color: white; padding: 12px; border-radius: 6px; margin-bottom: 8px;">
+                    <div style="font-weight: 600; font-size: 13px;">CRITICAL</div>
+                    <div style="font-size: 11px;">4.0 - 5.0</div>
+                </div>
+                <div style="background: #fd7e14; color: white; padding: 12px; border-radius: 6px; margin-bottom: 8px;">
+                    <div style="font-weight: 600; font-size: 13px;">HIGH</div>
+                    <div style="font-size: 11px;">3.0 - 3.9</div>
+                </div>
+                <div style="background: #ffc107; color: #212529; padding: 12px; border-radius: 6px; margin-bottom: 8px;">
+                    <div style="font-weight: 600; font-size: 13px;">MEDIUM</div>
+                    <div style="font-size: 11px;">2.0 - 2.9</div>
+                </div>
+                <div style="background: #28a745; color: white; padding: 12px; border-radius: 6px;">
+                    <div style="font-weight: 600; font-size: 13px;">LOW</div>
+                    <div style="font-size: 11px;">1.0 - 1.9</div>
+                </div>
+            </div>
+            
+            <div>
+                <h4 style="color: #2c3e50; margin-bottom: 15px; font-size: 16px;">Actionable Response</h4>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; border-left: 4px solid #dc3545; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 12px; color: #dc3545; margin-bottom: 5px;">CRITICAL Risk</div>
+                    <div style="font-size: 11px;">• Immediate credential rotation<br>• Privilege reduction review<br>• Emergency security review</div>
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; border-left: 4px solid #fd7e14; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 12px; color: #fd7e14; margin-bottom: 5px;">HIGH Risk</div>
+                    <div style="font-size: 11px;">• Priority remediation<br>• Weekly monitoring<br>• Quarterly access review</div>
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; border-left: 4px solid #ffc107; margin-bottom: 10px;">
+                    <div style="font-weight: 600; font-size: 12px; color: #e58c07; margin-bottom: 5px;">MEDIUM Risk</div>
+                    <div style="font-size: 11px;">• Regular monitoring<br>• Monthly reviews<br>• Biannual certification</div>
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; border-left: 4px solid #28a745;">
+                    <div style="font-weight: 600; font-size: 12px; color: #28a745; margin-bottom: 5px;">LOW Risk</div>
+                    <div style="font-size: 11px;">• Automated monitoring<br>• Standard governance<br>• Annual reviews</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #e8f4fd; padding: 15px; border-radius: 6px; margin-top: 20px; border: 1px solid #bee5eb;">
+            <div style="text-align: center; font-weight: 600; color: #0c5460; margin-bottom: 10px;">Calculation Formula</div>
+            <div style="text-align: center; font-size: 13px; color: #0c5460; font-family: monospace;">
+                Risk Score = (Access×0.25) + (Privilege×0.25) + (Criticality×0.20) + (Age×0.15) + (Usage×0.10) + (Environment×0.05)
+            </div>
+        </div>
+    </div>
+
+    <div class="implementation-grid">
+        <div class="implementation-card">
+            <h3>Creation Controls</h3>
+            <ul>
+                <li>Implement approval workflows for new NHI creation</li>
+                <li>Enforce naming conventions for identity tracking</li>
+                <li>Apply least-privilege principles by default</li>
+                <li>Set automatic expiration dates for temporary identities</li>
+                <li>Link identities to business justification</li>
+                <li>Document ownership and accountability</li>
+            </ul>
+        </div>
+
+        <div class="implementation-card">
+            <h3>Monitoring & Analytics</h3>
+            <ul>
+                <li>Deploy behavioral analytics for anomaly detection</li>
+                <li>Track usage patterns and access frequency</li>
+                <li>Monitor privilege escalation attempts</li>
+                <li>Correlate NHI activities with security events</li>
+                <li>Alert on dormant high-privilege accounts</li>
+                <li>Generate risk scores based on activity</li>
+            </ul>
+        </div>
+
+        <div class="implementation-card">
+            <h3>Lifecycle Management</h3>
+            <ul>
+                <li>Automate credential rotation schedules</li>
+                <li>Implement just-in-time access provisioning</li>
+                <li>Regularly review and certify NHI permissions</li>
+                <li>Automatically deprovision unused identities</li>
+                <li>Validate dependencies before retirement</li>
+                <li>Maintain comprehensive audit trails</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="governance-models">
+        <h2 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">NHI Governance Organizational Models</h2>
+        <div class="models-comparison">
+            <div class="model-card">
+                <h4>Centralized Model</h4>
+                <div class="pros">✓ Consistent policy enforcement<br>✓ Standardized processes<br>✓ Clear accountability</div>
+                <div class="cons">✗ Potential bottlenecks<br>✗ Slower innovation<br>✗ Less flexibility</div>
+            </div>
+            <div class="model-card">
+                <h4>Federated Model</h4>
+                <div class="pros">✓ Balanced control<br>✓ Local flexibility<br>✓ Faster decisions</div>
+                <div class="cons">✗ Complex coordination<br>✗ Skill requirements<br>✗ Inconsistent execution</div>
+            </div>
+            <div class="model-card">
+                <h4>Hybrid Approach</h4>
+                <div class="pros">✓ Risk-based governance<br>✓ Scalable framework<br>✓ Best of both models</div>
+                <div class="cons">✗ Implementation complexity<br>✗ Resource intensive<br>✗ Requires maturity</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="best-practices">
+        <h3>Technical Implementation Best Practices</h3>
+        <div class="practices-grid">
+            <div class="practice-item">
+                <strong>Automation First:</strong> Implement policy-as-code for consistent NHI governance across environments
+            </div>
+            <div class="practice-item">
+                <strong>Zero Trust:</strong> Never trust NHI by default; always verify and validate access requests
+            </div>
+            <div class="practice-item">
+                <strong>Continuous Validation:</strong> Regularly reassess NHI permissions against business requirements
+            </div>
+            <div class="practice-item">
+                <strong>Incident Response:</strong> Develop specific playbooks for NHI-related security events
+            </div>
+            <div class="practice-item">
+                <strong>Integration:</strong> Connect NHI governance with broader security and compliance frameworks
+            </div>
+            <div class="practice-item">
+                <strong>Measurement:</strong> Track metrics like NHI discovery rate, privilege reduction, and compliance scores
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="margin-top: 30px; border-left: 4px solid #27ae60; background: #f8fff8;">
+        <h2 style="color: #27ae60;">Success Metrics & Outcomes</h2>
+        <div class="two-column" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <h3>Quantitative Metrics</h3>
+                <p><strong>Discovery Rate:</strong> Percentage of NHI identified vs. estimated total population</p>
+                <p><strong>Privilege Reduction:</strong> Reduction in over-privileged accounts quarter-over-quarter</p>
+                <p><strong>Automation Coverage:</strong> Percentage of NHI lifecycle managed through automation</p>
+                <p><strong>Mean Time to Deprovision:</strong> Average time to remove unused or risky identities</p>
+            </div>
+            <div>
+                <h3>Business Outcomes</h3>
+                <p><strong>Risk Reduction:</strong> Measurable decrease in identity-related security incidents</p>
+                <p><strong>Compliance:</strong> Improved audit results and regulatory compliance scores</p>
+                <p><strong>Efficiency:</strong> Reduced manual effort in identity management processes</p>
+                <p><strong>Visibility:</strong> Complete inventory of NHI across all environments</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
